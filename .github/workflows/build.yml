@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   build:
     runs-on: windows-latest
@@ -19,14 +22,12 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: |
-          pip install requests tqdm colorama pyinstaller
+        run: pip install requests tqdm colorama pyinstaller
 
-      - name: Build EXE with PyInstaller
-        run: |
-          pyinstaller --onefile --console --name "IDM-Downloader" idm.py
+      - name: Build EXE
+        run: pyinstaller --onefile --console --name "IDM-Downloader" idm.py
 
-      - name: Upload EXE as artifact
+      - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: IDM-Downloader-Windows
